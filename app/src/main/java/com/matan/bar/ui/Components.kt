@@ -45,6 +45,8 @@ import com.matan.bar.logic.Ingredients
 import com.matan.bar.logic.Logic
 import com.matan.bar.logic.Stage
 import com.matan.bar.logic.label
+import com.matan.bar.logic.emoji
+import com.matan.bar.logic.about
 import kotlin.math.roundToInt
 
 fun pct(v: Double) = "${(v * 100).roundToInt()}%"
@@ -99,6 +101,7 @@ fun CocktailRow(c: Cocktail, favorite: Boolean, rating: Int, sub: String? = null
                         color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Pill("${c.style.emoji()} ${c.style.label()}", MaterialTheme.colorScheme.primary)
                     Pill(pct(strength.abv), MaterialTheme.colorScheme.secondary)
                     c.tags.filter { it != Tag.CLASSIC && it != Tag.MODERN }.take(2).forEach { Pill(it.label()) }
                     if (rating > 0) Pill("★".repeat(rating), Orange)
@@ -120,7 +123,7 @@ fun CocktailCard(c: Cocktail, onClick: () -> Unit) {
         ArtTile(c, Modifier.fillMaxWidth().height(170.dp))
         Column(Modifier.padding(10.dp)) {
             Text(c.name, style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            Text(c.family.label(), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.outline)
+            Text("${c.style.emoji()} ${c.style.label()} · ${c.family.label()}", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.outline)
         }
     }
 }
@@ -137,7 +140,7 @@ fun DrinkHero(c: Cocktail) {
         CocktailArt(c, Modifier.fillMaxHeight().fillMaxWidth(0.62f).padding(top = 16.dp, bottom = 56.dp), animate = true)
         Column(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
             Text(c.name, style = MaterialTheme.typography.headlineMedium, color = Gold)
-            Text(c.family.label(), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text("${c.style.emoji()} ${c.style.label()} · ${c.family.label()}", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
 }
@@ -154,6 +157,8 @@ fun RecipeView(original: Cocktail, bar: Bar, oz: Boolean, servings: Int, onServi
     val strength = remember(c) { Logic.strength(c) }
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         if (c.desc.isNotBlank()) Text(c.desc, style = MaterialTheme.typography.bodyLarge)
+        Text("${c.style.emoji()} ${c.style.label()}: ${c.style.about()}", style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant)
         FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Pill(c.method.label())
             Pill("כוס ${c.glass.label()}")

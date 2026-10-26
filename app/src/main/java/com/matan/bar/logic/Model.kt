@@ -17,6 +17,8 @@ data class Ingredient(
     /** citrus: an ML amount means fresh juice */
     val juice: Boolean = false,
     val prep: Prep? = null,
+    /** how a juice part is written in a recipe line (default: "מיץ <name> סחוט טרי") */
+    val juiceLabel: String? = null,
 )
 
 enum class Measure { ML, DASH, DROP, BARSPOON, EGG_WHITE, LEAF, PIECE, PINCH, RINSE }
@@ -38,6 +40,9 @@ enum class Method { SHAKE, DRY_SHAKE, STIR, BUILD, MUDDLE, SWIZZLE, HOT }
 enum class Glass { COUPE, NICK_NORA, ROCKS, HIGHBALL, FLUTE, WINE, MUG }
 enum class Ice { NONE, LARGE_CUBE, CUBES, CRUSHED }
 enum class Family { SOUR, EQUAL_PARTS, OLD_FASHIONED, MARTINI_MANHATTAN, NEGRONI, HIGHBALL, SPRITZ, TIKI, CREAMY }
+/** What kind of drink it is: a quick mix, a simple quality classic, or a balanced craft cocktail. */
+enum class Style { MIX, SIMPLE, CRAFT }
+
 enum class Tag { SOUR, FOAMY, BITTER, SWEET, REFRESHING, SPIRIT_FORWARD, SMOKY, HERBAL, FRUITY, CREAMY, BUBBLY, CLASSIC, MODERN }
 
 data class Cocktail(
@@ -52,6 +57,7 @@ data class Cocktail(
     val garnish: String = "",
     val tags: Set<Tag> = emptySet(),
     val difficulty: Int = 1,
+    val style: Style = Style.CRAFT,
     /** replaces the generated method steps (muddled / swizzled / special drinks) */
     val steps: List<String> = emptyList(),
     /** added after the generated method steps */
@@ -111,6 +117,24 @@ fun Family.label() = when (this) {
     Family.SPRITZ -> "ספריץ ובועות"
     Family.TIKI -> "טיקי וטרופי"
     Family.CREAMY -> "קרמיים וקפה"
+}
+
+fun Style.label() = when (this) {
+    Style.MIX -> "מיקס"
+    Style.SIMPLE -> "קלאסי פשוט"
+    Style.CRAFT -> "קרפט"
+}
+
+fun Style.emoji() = when (this) {
+    Style.MIX -> "🎉"
+    Style.SIMPLE -> "🧊"
+    Style.CRAFT -> "🎩"
+}
+
+fun Style.about() = when (this) {
+    Style.MIX -> "משקה מסיבה: אלכוהול עם מיץ, מיקסר או ליקר מתוק. סלחני – לא חייבים מדידה מדויקת, ומיץ קנוי עובד מצוין."
+    Style.SIMPLE -> "שניים-שלושה רכיבים איכותיים, בלי הרבה טכניקה. פשוט להכנה, אבל קלאסיקה מכובדת."
+    Style.CRAFT -> "קוקטייל שבנוי על איזון מדויק וטכניקה: מדידה, הדרים טריים, ניעור או ערבוב נכון. סטייה קטנה מורגשת."
 }
 
 fun Tag.label() = when (this) {

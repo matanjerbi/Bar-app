@@ -120,7 +120,7 @@ object Logic {
     fun partName(p: Part): String {
         val ing = Ingredients[p.key]
         val base = ing?.name ?: p.key
-        return if (ing?.juice == true && p.unit == Measure.ML) "מיץ $base סחוט טרי" else base
+        return if (ing?.juice == true && p.unit == Measure.ML) (ing.juiceLabel ?: "מיץ $base סחוט טרי") else base
     }
 
     // ---------- method steps ----------

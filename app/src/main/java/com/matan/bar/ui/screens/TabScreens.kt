@@ -45,11 +45,14 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
 import com.matan.bar.logic.Family
+import com.matan.bar.logic.Style
 import com.matan.bar.logic.IngCat
 import com.matan.bar.logic.Ingredients
 import com.matan.bar.logic.Logic
 import com.matan.bar.logic.Tag
 import com.matan.bar.logic.label
+import com.matan.bar.logic.emoji
+import com.matan.bar.logic.about
 import com.matan.bar.ui.AppViewModel
 import com.matan.bar.ui.CocktailRow
 import com.matan.bar.ui.Dropdown
@@ -160,6 +163,7 @@ fun CatalogScreen(vm: AppViewModel, nav: NavController) {
     var query by rememberSaveable { mutableStateOf("") }
     var base by rememberSaveable { mutableStateOf("") }
     var family by rememberSaveable { mutableStateOf("") }
+    var style by rememberSaveable { mutableStateOf("") }
     var tags by remember { mutableStateOf(emptySet<Tag>()) }
     var onlyReady by rememberSaveable { mutableStateOf(false) }
     var onlyFav by rememberSaveable { mutableStateOf(false) }
@@ -172,6 +176,7 @@ fun CatalogScreen(vm: AppViewModel, nav: NavController) {
             c.parts.any { Ingredients.name(it.key).contains(query) }) &&
             (base.isEmpty() || Logic.hasBase(c, base)) &&
             (family.isEmpty() || c.family.name == family) &&
+            (style.isEmpty() || c.style.name == style) &&
             c.tags.containsAll(tags) &&
             (!onlyReady || bar.missing(c).isEmpty()) &&
             (!onlyFav || st.meta(c.key).favorite)
@@ -192,6 +197,14 @@ fun CatalogScreen(vm: AppViewModel, nav: NavController) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text("${list.size} קוקטיילים", Modifier.weight(1f), style = MaterialTheme.typography.bodySmall)
                     TextButton(onClick = { showFilters = !showFilters }) { Text(if (showFilters) "הסתר סינון" else "סינון") }
+                }
+            }
+            item {
+                LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    item { FilterChip(selected = style.isEmpty(), onClick = { style = "" }, label = { Text("כל הסוגים") }) }
+                    items(Style.entries) { s ->
+                        FilterChip(selected = style == s.name, onClick = { style = if (style == s.name) "" else s.name }, label = { Text("${s.emoji()} ${s.label()}") })
+                    }
                 }
             }
             item {

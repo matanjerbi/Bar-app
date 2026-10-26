@@ -12,6 +12,7 @@ import androidx.room.RoomDatabase
 import androidx.room.withTransaction
 import com.matan.bar.logic.Cocktail
 import com.matan.bar.logic.Family
+import com.matan.bar.logic.Style
 import com.matan.bar.logic.Glass
 import com.matan.bar.logic.Ice
 import com.matan.bar.logic.Measure
@@ -133,6 +134,7 @@ object CocktailJson {
     fun encode(c: Cocktail): String = JSONObject()
         .put("name", c.name).put("desc", c.desc).put("family", c.family.name).put("method", c.method.name)
         .put("glass", c.glass.name).put("ice", c.ice.name).put("garnish", c.garnish).put("difficulty", c.difficulty)
+        .put("style", c.style.name)
         .put("tags", JSONArray(c.tags.map { it.name }))
         .put("steps", JSONArray(c.steps)).put("extraSteps", JSONArray(c.extraSteps))
         .put("parts", JSONArray().apply {
@@ -168,6 +170,7 @@ object CocktailJson {
             garnish = o.optString("garnish"),
             tags = strings("tags").mapNotNull { runCatching { Tag.valueOf(it) }.getOrNull() }.toSet(),
             difficulty = o.optInt("difficulty", 1),
+            style = runCatching { Style.valueOf(o.optString("style")) }.getOrDefault(Style.CRAFT),
             steps = strings("steps"),
             extraSteps = strings("extraSteps"),
         )

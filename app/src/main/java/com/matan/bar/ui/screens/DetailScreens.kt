@@ -50,6 +50,7 @@ import androidx.navigation.NavController
 import com.matan.bar.logic.Cocktail
 import com.matan.bar.logic.Cocktails
 import com.matan.bar.logic.Family
+import com.matan.bar.logic.Style
 import com.matan.bar.logic.Glass
 import com.matan.bar.logic.Ice
 import com.matan.bar.logic.Ingredients
@@ -59,6 +60,8 @@ import com.matan.bar.logic.Part
 import com.matan.bar.logic.Stage
 import com.matan.bar.logic.Tag
 import com.matan.bar.logic.label
+import com.matan.bar.logic.emoji
+import com.matan.bar.logic.about
 import com.matan.bar.ui.AppViewModel
 import com.matan.bar.ui.ConfirmDialog
 import com.matan.bar.ui.Dropdown
@@ -154,6 +157,7 @@ fun CustomEditScreen(vm: AppViewModel, nav: NavController, id: Long) {
     var name by remember { mutableStateOf(existing?.name ?: "") }
     var desc by remember { mutableStateOf(existing?.desc ?: "") }
     var family by remember { mutableStateOf(existing?.family ?: Family.SOUR) }
+    var style by remember { mutableStateOf(existing?.style ?: Style.CRAFT) }
     var method by remember { mutableStateOf(existing?.method ?: Method.SHAKE) }
     var glass by remember { mutableStateOf(existing?.glass ?: Glass.COUPE) }
     var ice by remember { mutableStateOf(existing?.ice ?: Ice.NONE) }
@@ -171,7 +175,7 @@ fun CustomEditScreen(vm: AppViewModel, nav: NavController, id: Long) {
                     key = "custom", name = name.trim(), desc = desc.trim(), family = family, method = method, glass = glass, ice = ice,
                     parts = parts.filter { it.key.isNotBlank() }, garnish = garnish.trim(), tags = tags.ifEmpty { setOf(Tag.MODERN) },
                     steps = steps.lines().map { it.trim() }.filter { it.isNotEmpty() },
-                    extraSteps = existing?.extraSteps ?: emptyList(), difficulty = existing?.difficulty ?: 1,
+                    extraSteps = existing?.extraSteps ?: emptyList(), difficulty = existing?.difficulty ?: 1, style = style,
                     customId = existing?.customId ?: 0,
                 )
                 scope.launch {
@@ -188,6 +192,7 @@ fun CustomEditScreen(vm: AppViewModel, nav: NavController, id: Long) {
         ) {
             TextInput("שם", name, { name = it })
             TextInput("תיאור קצר", desc, { desc = it })
+            Dropdown("סוג", Style.entries, style, { "${it.emoji()} ${it.label()}" }, { style = it }, Modifier.fillMaxWidth())
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Dropdown("משפחה", Family.entries, family, { it.label() }, { family = it }, Modifier.weight(1f))
                 Dropdown("שיטה", Method.entries, method, { it.label() }, { method = it }, Modifier.weight(1f))

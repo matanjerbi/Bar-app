@@ -17,7 +17,7 @@ object Ingredients {
     private fun g(key: String, name: String, parent: String? = null) =
         Ingredient(key, name, SPIRIT, parent, 0.40, group = true)
 
-    private fun citrus(key: String, name: String) = Ingredient(key, name, FRESH, juice = true)
+    private fun citrus(key: String, name: String, juiceLabel: String? = null) = Ingredient(key, name, FRESH, juice = true, juiceLabel = juiceLabel)
 
     private fun prep(key: String, name: String, shelfDays: Int, needs: List<String>, recipe: String) =
         Ingredient(key, name, SWEETENER, prep = Prep(needs, recipe, shelfDays))
@@ -65,6 +65,11 @@ object Ingredients {
         i("cherry_liqueur", "ליקר דובדבנים (Cherry Heering)", LIQUEUR, 0.24),
         i("drambuie", "דרמבוי", LIQUEUR, 0.40),
         i("absinthe", "אבסינת", LIQUEUR, 0.60),
+        i("peach_schnapps", "ליקר אפרסקים (פיץ' שנאפס)", LIQUEUR, 0.20),
+        i("blue_curacao", "בלו קוראסאו", LIQUEUR, 0.25),
+        i("galliano", "גליאנו", LIQUEUR, 0.30),
+        i("melon_liqueur", "ליקר מלון (מידורי)", LIQUEUR, 0.20),
+        i("irish_cream", "ליקר שמנת (ביילי'ס)", LIQUEUR, 0.17),
         Ingredient("amaro", "אמרו", LIQUEUR, abv = 0.30, group = true),
         i("amaro_nonino", "אמרו נונינו", LIQUEUR, 0.35, "amaro"),
         i("averna", "אמרו אוורנה", LIQUEUR, 0.29, "amaro"),
@@ -85,8 +90,8 @@ object Ingredients {
         // ---- fresh ----
         citrus("lemon", "לימון"),
         citrus("lime", "ליים"),
-        citrus("orange", "תפוז"),
-        citrus("grapefruit", "אשכולית"),
+        citrus("orange", "תפוזים / מיץ תפוזים", "מיץ תפוזים (עדיף סחוט טרי)"),
+        citrus("grapefruit", "אשכוליות / מיץ אשכוליות", "מיץ אשכוליות (עדיף סחוט טרי)"),
         i("mint", "נענע", FRESH),
         i("basil", "בזיליקום", FRESH),
         i("cream", "שמנת מתוקה", FRESH),
@@ -95,6 +100,10 @@ object Ingredients {
         i("pineapple_juice", "מיץ אננס", FRESH),
         i("cranberry_juice", "מיץ חמוציות", FRESH),
         i("pomegranate_juice", "מיץ רימונים", FRESH),
+        i("tomato_juice", "מיץ עגבניות", FRESH),
+        i("peach_puree", "פירה אפרסקים (או נקטר אפרסקים)", FRESH),
+        i("worcestershire", "רוטב ווסטרשייר", FRESH),
+        i("tabasco", "טבסקו", FRESH),
         i("coconut_cream", "קרם קוקוס", FRESH),
         i("coffee", "קפה / אספרסו", FRESH),
         i("orange_flower_water", "מי זהר", FRESH),
@@ -135,10 +144,13 @@ object Ingredients {
         i("ginger_ale", "ג'ינג'ר אייל", MIXER),
         i("cola", "קולה", MIXER),
         i("grapefruit_soda", "סודה אשכוליות", MIXER),
+        i("lemon_lime_soda", "ספרייט / סבן אפ", MIXER),
+        i("energy_drink", "משקה אנרגיה (רד בול)", MIXER),
 
         // ---- always available ----
         i("sugar", "סוכר", STAPLE),
         i("salt", "מלח", STAPLE),
+        i("pepper", "פלפל שחור", STAPLE),
         i("water", "מים", STAPLE),
     )
 

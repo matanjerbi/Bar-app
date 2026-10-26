@@ -38,6 +38,9 @@ import com.matan.bar.logic.Tag.SMOKY
 import com.matan.bar.logic.Tag.SPIRIT_FORWARD
 import com.matan.bar.logic.Tag.SWEET
 import com.matan.bar.logic.Glass.HIGHBALL as HB
+import com.matan.bar.logic.Style.CRAFT
+import com.matan.bar.logic.Style.MIX
+import com.matan.bar.logic.Style.SIMPLE
 
 // part helpers
 private fun ml(key: String, amount: Double, optional: Boolean = false, alts: List<String> = emptyList(), note: String = "") =
@@ -52,15 +55,22 @@ private fun rinse(key: String) = Part(key, 0.0, Measure.RINSE, Stage.RINSE)
 private fun c(
     key: String, name: String, desc: String, family: Family, method: Method, glass: Glass, ice: Ice,
     parts: List<Part>, garnish: String, tags: Set<Tag>, difficulty: Int = 1,
-    steps: List<String> = emptyList(), extra: List<String> = emptyList(),
-) = Cocktail(key, name, desc, family, method, glass, ice, parts, garnish, tags, difficulty, steps, extra)
+    steps: List<String> = emptyList(), extra: List<String> = emptyList(), style: Style = CRAFT,
+) = Cocktail(key, name, desc, family, method, glass, ice, parts, garnish, tags, difficulty, style, steps, extra)
+
+/** Built-in drinks that aren't craft cocktails (everything else defaults to craft). */
+private val simpleKeys = setOf(
+    "rusty_nail", "gin_tonic", "whisky_highball", "paloma", "moscow_mule", "dark_n_stormy", "el_diablo",
+    "presbyterian", "gin_rickey", "caipirinha", "aperol_spritz", "americano", "hugo",
+)
+private val mixKeys = setOf("cuba_libre", "pina_colada", "white_russian")
 
 /**
  * Built-in recipes. Specs follow the commonly accepted modern versions of each drink
  * (ml, single serving). Sours use the 2 : ¾ : ¾ backbone unless the drink's own spec differs.
  */
 object Cocktails {
-    val all: List<Cocktail> = listOf(
+    private val core: List<Cocktail> = listOf(
         // ================= SOURS =================
         c("whiskey_sour", "Whiskey Sour", "הסאוור הקלאסי: חמוץ-מתוק מאוזן, עם קצף משיי מהחלבון.",
             SOUR, DRY_SHAKE, ROCKS, LARGE_CUBE,
@@ -403,6 +413,136 @@ object Cocktails {
                 "לצוף את השמנת על גב כפית, בלי לערבב. שותים את הקפה החם דרך השמנת הקרה",
             )),
     )
+
+    /** Popular drinks that were left out of the craft-first list: party mixes and a few neglected classics. */
+    private val more: List<Cocktail> = listOf(
+        // ================= MIXES =================
+        c("sex_on_the_beach", "Sex on the Beach", "וודקה, ליקר אפרסקים, תפוזים וחמוציות. המשקה של שנות ה-80 – מתוק, פירותי ובלי מאמץ.",
+            HIGHBALL, BUILD, HB, CUBES,
+            listOf(ml("vodka", 40.0), ml("peach_schnapps", 20.0), ml("orange", 40.0), ml("cranberry_juice", 40.0)),
+            "פרוסת תפוז", setOf(FRUITY, SWEET, CLASSIC), style = MIX),
+        c("screwdriver", "Screwdriver", "וודקה ומיץ תפוזים. הכי פשוט שיש – כל האיכות במיץ.",
+            HIGHBALL, BUILD, HB, CUBES,
+            listOf(ml("vodka", 50.0), ml("orange", 100.0)),
+            "פרוסת תפוז", setOf(FRUITY, REFRESHING, CLASSIC), style = MIX),
+        c("tequila_sunrise", "Tequila Sunrise", "טקילה ותפוזים, עם גרנדין ששוקע לתחתית ויוצר שקיעה.",
+            HIGHBALL, BUILD, HB, CUBES,
+            listOf(ml("tequila_blanco", 45.0, alts = listOf("tequila")), ml("orange", 90.0), ml("grenadine", 15.0)),
+            "פרוסת תפוז ודובדבן", setOf(FRUITY, SWEET, CLASSIC), style = MIX,
+            steps = listOf(
+                "למלא כוס הייבול בקרח, להוסיף טקילה ומיץ תפוזים ולערבב",
+                "למזוג את הגרנדין לאט לאורך דופן הכוס – הוא כבד ושוקע לתחתית",
+                "לא לערבב, כדי לשמור על השכבות",
+            )),
+        c("harvey_wallbanger", "Harvey Wallbanger", "סקרודרייבר עם גליאנו שצף מעל – וניל ואניס על התפוזים.",
+            HIGHBALL, BUILD, HB, CUBES,
+            listOf(ml("vodka", 45.0), ml("orange", 90.0), float("galliano", 15.0)),
+            "פרוסת תפוז ודובדבן", setOf(FRUITY, SWEET, CLASSIC), style = MIX),
+        c("fuzzy_navel", "Fuzzy Navel", "ליקר אפרסקים ומיץ תפוזים. מתוק, קליל ונמוך באלכוהול.",
+            HIGHBALL, BUILD, HB, CUBES,
+            listOf(ml("peach_schnapps", 45.0), ml("orange", 120.0)),
+            "פרוסת תפוז", setOf(FRUITY, SWEET), style = MIX),
+        c("sea_breeze", "Sea Breeze", "וודקה, חמוציות ואשכולית. חמצמץ ומרענן.",
+            HIGHBALL, BUILD, HB, CUBES,
+            listOf(ml("vodka", 40.0), ml("cranberry_juice", 120.0), ml("grapefruit", 30.0)),
+            "פלח ליים", setOf(FRUITY, REFRESHING), style = MIX),
+        c("long_island", "Long Island Iced Tea", "חמישה אלכוהולים, לימון וקולה. נראה כמו תה קר – ממש לא מתנהג כמו תה קר.",
+            HIGHBALL, BUILD, HB, CUBES,
+            listOf(ml("vodka", 15.0), ml("gin", 15.0), ml("white_rum", 15.0), ml("tequila_blanco", 15.0, alts = listOf("tequila")),
+                ml("orange_liqueur", 15.0), ml("lemon", 25.0), ml("simple_syrup", 30.0), top("cola", 30.0)),
+            "פלח לימון", setOf(SPIRIT_FORWARD, REFRESHING, CLASSIC), 2, style = MIX),
+        c("blue_lagoon", "Blue Lagoon", "וודקה, בלו קוראסאו וספרייט. כחול זוהר.",
+            HIGHBALL, BUILD, HB, CUBES,
+            listOf(ml("vodka", 40.0), ml("blue_curacao", 20.0), ml("lemon", 15.0, optional = true), top("lemon_lime_soda", 120.0)),
+            "פרוסת לימון", setOf(SWEET, BUBBLY, REFRESHING), style = MIX),
+        c("vodka_red_bull", "Vodka Red Bull", "וודקה ומשקה אנרגיה. הקלאסיקה של הרחבה.",
+            HIGHBALL, BUILD, HB, CUBES,
+            listOf(ml("vodka", 45.0), top("energy_drink", 150.0)),
+            "", setOf(SWEET, BUBBLY), style = MIX),
+        c("black_russian", "Black Russian", "וודקה וליקר קפה. הווייט ראשן בלי השמנת.",
+            CREAMY, BUILD, ROCKS, CUBES,
+            listOf(ml("vodka", 50.0), ml("coffee_liqueur", 20.0)),
+            "", setOf(SWEET, SPIRIT_FORWARD, CLASSIC), style = MIX),
+        c("mudslide", "Mudslide", "וודקה, ליקר קפה, ביילי'ס ושמנת. קינוח בכוס.",
+            CREAMY, SHAKE, ROCKS, CUBES,
+            listOf(ml("vodka", 30.0), ml("coffee_liqueur", 30.0), ml("irish_cream", 30.0), ml("cream", 30.0)),
+            "שבבי שוקולד או אבקת קקאו", setOf(Tag.CREAMY, SWEET), style = MIX),
+        c("kamikaze", "Kamikaze", "וודקה, ליקר תפוזים וליים בחלקים שווים. בדרך כלל כשוט.",
+            SOUR, SHAKE, COUPE, NONE,
+            listOf(ml("vodka", 30.0), ml("orange_liqueur", 30.0), ml("lime", 30.0)),
+            "פלח ליים", setOf(Tag.SOUR, SWEET), style = MIX),
+        c("midori_sour", "Midori Sour", "ליקר מלון, וודקה והדרים, מוארך בסודה. ירוק ומתוק.",
+            SOUR, SHAKE, HB, CUBES,
+            listOf(ml("melon_liqueur", 30.0), ml("vodka", 30.0), ml("lemon", 15.0), ml("lime", 15.0), top("soda", 60.0)),
+            "פלח לימון ודובדבן", setOf(Tag.SOUR, SWEET, FRUITY), style = MIX),
+        c("blue_hawaiian", "Blue Hawaiian", "רום, בלו קוראסאו, אננס וקוקוס. פינה קולדה כחולה.",
+            TIKI, SHAKE, HB, CRUSHED,
+            listOf(ml("white_rum", 22.5), ml("blue_curacao", 22.5), ml("pineapple_juice", 60.0), ml("coconut_cream", 22.5), ml("lime", 15.0)),
+            "פלח אננס ודובדבן", setOf(Tag.CREAMY, FRUITY, SWEET), style = MIX),
+
+        // ================= SIMPLE CLASSICS =================
+        c("mimosa", "Mimosa", "מיץ תפוזים ובועות, חצי-חצי. משקה הבראנץ'.",
+            SPRITZ, BUILD, FLUTE, NONE,
+            listOf(ml("orange", 75.0), top("sparkling_wine", 75.0)),
+            "", setOf(BUBBLY, FRUITY, CLASSIC), style = SIMPLE,
+            extra = listOf("מיץ ויין קרים מאוד. למזוג את היין לאט, כי המיץ גורם לו לקצוף")),
+        c("bellini", "Bellini", "הארי'ס בר, ונציה: פירה אפרסקים לבנים ופרוסקו.",
+            SPRITZ, BUILD, FLUTE, NONE,
+            listOf(ml("peach_puree", 50.0), top("sparkling_wine", 100.0)),
+            "", setOf(BUBBLY, FRUITY, CLASSIC), style = SIMPLE,
+            extra = listOf("לערבב בעדינות פעם אחת, כדי שהפירה יתערבב בלי לאבד את הבועות")),
+        c("kir_royale", "Kir Royale", "קרם דה קסיס ושמפניה. אלגנטי ופשוט.",
+            SPRITZ, BUILD, FLUTE, NONE,
+            listOf(ml("creme_de_cassis", 15.0), top("sparkling_wine", 120.0)),
+            "", setOf(BUBBLY, FRUITY, CLASSIC), style = SIMPLE),
+        c("garibaldi", "Garibaldi", "קמפרי ומיץ תפוזים מוקצף. הסוד הוא המיץ האוורירי.",
+            HIGHBALL, BUILD, HB, CUBES,
+            listOf(ml("campari", 45.0), ml("orange", 120.0)),
+            "פלח תפוז", setOf(BITTER, FRUITY, REFRESHING), style = SIMPLE,
+            extra = listOf("לסחוט תפוזים טריים ולהקציף את המיץ בבלנדר או במקציף חלב לכמה שניות – הוא נהיה אוורירי וקל")),
+        c("bloody_mary", "Bloody Mary", "וודקה, עגבניות, לימון ותיבול חריף. משקה הבוקר שאחרי.",
+            HIGHBALL, BUILD, HB, CUBES,
+            listOf(ml("vodka", 45.0), ml("tomato_juice", 90.0), ml("lemon", 15.0), dash("worcestershire", 3.0), dash("tabasco", 2.0),
+                Part("salt", 1.0, Measure.PINCH), Part("pepper", 1.0, Measure.PINCH)),
+            "מקל סלרי ופלח לימון", setOf(Tag.SOUR, CLASSIC), style = SIMPLE,
+            steps = listOf(
+                "לשים את כל הרכיבים בשייקר עם קרח",
+                "לגלגל: למזוג מהשייקר לכוס השנייה וחזרה 4–5 פעמים. ככה מתקרר בלי להקציף את העגבניות",
+                "למזוג לכוס הייבול עם קרח טרי ולטעום – מכאן מתקנים חריפות ומלח לפי הטעם",
+            )),
+
+        // ================= NEGLECTED CRAFT CLASSICS =================
+        c("ward_eight", "Ward Eight", "בוסטון, 1898: ריי, לימון, תפוז וגרנדין. וויסקי סאוור פירותי.",
+            SOUR, SHAKE, COUPE, NONE,
+            listOf(ml("rye", 60.0, alts = listOf("american_whiskey")), ml("lemon", 22.5), ml("orange", 22.5), ml("grenadine", 7.5)),
+            "דובדבן", setOf(Tag.SOUR, FRUITY, CLASSIC)),
+        c("monkey_gland", "Monkey Gland", "הארי מקלהון, פריז של שנות ה-20: ג'ין, תפוזים וגרנדין, עם נגיעת אבסינת.",
+            SOUR, SHAKE, COUPE, NONE,
+            listOf(rinse("absinthe"), ml("gin", 50.0), ml("orange", 30.0), ml("grenadine", 7.5)),
+            "קליפת תפוז", setOf(FRUITY, HERBAL, CLASSIC), 2),
+        c("bronx", "Bronx", "מרטיני 'מושלם' עם מיץ תפוזים. היה פופולרי כמו המנהטן.",
+            MARTINI_MANHATTAN, SHAKE, COUPE, NONE,
+            listOf(ml("gin", 30.0), ml("sweet_vermouth", 15.0), ml("dry_vermouth", 15.0), ml("orange", 30.0)),
+            "קליפת תפוז", setOf(FRUITY, CLASSIC)),
+        c("mint_julep", "Mint Julep", "קנטאקי: בורבון, סוכר ונענע על הר של קרח כתוש.",
+            OLD_FASHIONED, MUDDLE, ROCKS, CRUSHED,
+            listOf(ml("bourbon", 60.0, alts = listOf("american_whiskey")), ml("simple_syrup", 15.0, alts = listOf("demerara_syrup")), leaves("mint", 10.0)),
+            "צרור נענע גדול", setOf(SPIRIT_FORWARD, HERBAL, CLASSIC), 2,
+            steps = listOf(
+                "להכות קלות את הנענע עם הסירופ בתחתית הכוס – רק לשחרר את השמן, לא לטחון",
+                "להוסיף בורבון ולמלא בקרח כתוש",
+                "לערבב עד שהכוס מתכסה כפור מבחוץ",
+                "להוסיף עוד קרח כתוש לכיפה מעל, ולתקוע צרור נענע ליד הקש – הריח הוא חצי מהמשקה",
+            )),
+    )
+
+    val all: List<Cocktail> = core.map {
+        when (it.key) {
+            in simpleKeys -> it.copy(style = SIMPLE)
+            in mixKeys -> it.copy(style = MIX)
+            else -> it
+        }
+    } + more
 
     private val byKey = all.associateBy { it.key }
     operator fun get(key: String) = byKey[key]
