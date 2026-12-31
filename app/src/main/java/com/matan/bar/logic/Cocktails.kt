@@ -480,6 +480,24 @@ object Cocktails {
             listOf(ml("white_rum", 22.5), ml("blue_curacao", 22.5), ml("pineapple_juice", 60.0), ml("coconut_cream", 22.5), ml("lime", 15.0)),
             "פלח אננס ודובדבן", setOf(Tag.CREAMY, FRUITY, SWEET), style = MIX),
 
+        // ================= JAGERMEISTER =================
+        c("jager_sour", "Jager Sour", "ייגרמייסטר, מעט ג'ין ולימון תחת קצף חלבון. צמחי, חמוץ ומפתיע באיזון שלו.",
+            SOUR, DRY_SHAKE, COUPE, NONE,
+            listOf(ml("jagermeister", 45.0), ml("gin", 15.0), ml("lemon", 25.0), ml("simple_syrup", 15.0), egg(1.0, optional = true)),
+            "3 טיפות אנגוסטורה על הקצף", setOf(Tag.SOUR, FOAMY, HERBAL, MODERN)),
+        c("jagerita", "Jagerita", "מרגריטה עם ייגרמייסטר במקום טקילה: ליים, תפוז ועשבים.",
+            SOUR, SHAKE, COUPE, NONE,
+            listOf(ml("jagermeister", 45.0), ml("orange_liqueur", 25.0), ml("lime", 25.0), ml("simple_syrup", 7.5)),
+            "פלח ליים", setOf(Tag.SOUR, HERBAL, MODERN)),
+        c("surfer_on_acid", "Surfer on Acid", "ייגרמייסטר, ליקר קוקוס ואננס בחלקים שווים. טרופי ומתוק, גם כשוט.",
+            TIKI, SHAKE, ROCKS, CUBES,
+            listOf(ml("jagermeister", 30.0), ml("coconut_liqueur", 30.0), ml("pineapple_juice", 30.0)),
+            "פלח אננס", setOf(FRUITY, SWEET, HERBAL), style = MIX),
+        c("jager_mule", "Jager Mule", "מוסקו מיול עם ייגרמייסטר: ג'ינג'ר חריף, ליים ועשבים.",
+            HIGHBALL, BUILD, HB, CUBES,
+            listOf(ml("jagermeister", 50.0), ml("lime", 15.0), top("ginger_beer", 120.0)),
+            "פלח ליים", setOf(REFRESHING, BUBBLY, HERBAL), style = SIMPLE),
+
         // ================= SIMPLE CLASSICS =================
         c("mimosa", "Mimosa", "מיץ תפוזים ובועות, חצי-חצי. משקה הבראנץ'.",
             SPRITZ, BUILD, FLUTE, NONE,

@@ -25,6 +25,13 @@ class LogicTest {
         }
     }
 
+    @Test fun jagermeister_foundAndUsed() {
+        assertTrue(Ingredients.stockable.any { it.name.contains("ייגר") })
+        assertEquals(4, Cocktails.all.count { c -> c.parts.any { it.key == "jagermeister" } })
+        val bar = Bar(setOf("jagermeister", "gin", "lemon", "simple_syrup"))
+        assertTrue(bar.missing(Cocktails["jager_sour"]!!).isEmpty())
+    }
+
     @Test fun hierarchy_bottleSatisfiesGroup() {
         val bar = Bar(setOf("bourbon", "lemon", "simple_syrup"))
         assertTrue(bar.has("american_whiskey"))

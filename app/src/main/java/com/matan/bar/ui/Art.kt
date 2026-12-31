@@ -83,6 +83,7 @@ private val tints: Map<String, Tint> = mapOf(
     "galliano" to Tint(Color(0xFFF2CC2E), 0.9f), "melon_liqueur" to Tint(Color(0xFF6BD33A), 1.3f),
     "irish_cream" to Tint(Color(0xFFC9A27A), 1.1f), "tomato_juice" to Tint(Color(0xFFC0261A), 1.4f),
     "peach_puree" to Tint(Color(0xFFF8B37A), 0.9f),
+    "jagermeister" to Tint(Color(0xFF3A1C0C), 1.1f), "coconut_liqueur" to Tint(Color(0xFFF6F4EE), 0.03f),
 )
 
 private val clear = Color(0xFFDDEFF5)
