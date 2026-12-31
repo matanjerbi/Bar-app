@@ -498,6 +498,20 @@ object Cocktails {
             listOf(ml("jagermeister", 50.0), ml("lime", 15.0), top("ginger_beer", 120.0)),
             "פלח ליים", setOf(REFRESHING, BUBBLY, HERBAL), style = SIMPLE),
 
+        // ================= LIMONCELLO =================
+        c("limoncello_sour", "Limoncello Sour", "ג'ין ולימונצ'לו תחת קצף חלבון. לימוני, רענן ומשיי.",
+            SOUR, DRY_SHAKE, COUPE, NONE,
+            listOf(ml("gin", 30.0), ml("limoncello", 30.0), ml("lemon", 25.0), ml("simple_syrup", 10.0), egg(1.0, optional = true)),
+            "קליפת לימון", setOf(Tag.SOUR, FOAMY, REFRESHING, MODERN)),
+        c("limoncello_collins", "Limoncello Collins", "טום קולינס שבו הלימונצ'לו מחליף את הסירופ. ארוך, קליל ומבעבע.",
+            HIGHBALL, SHAKE, HB, CUBES,
+            listOf(ml("gin", 30.0), ml("limoncello", 30.0), ml("lemon", 20.0), top("soda", 90.0)),
+            "פרוסת לימון", setOf(Tag.SOUR, REFRESHING, BUBBLY), style = SIMPLE),
+        c("limoncello_spritz", "Limoncello Spritz", "לימונצ'לו, פרוסקו וסודה. הספריץ של חוף אמלפי.",
+            SPRITZ, BUILD, WINE, CUBES,
+            listOf(ml("limoncello", 60.0), top("sparkling_wine", 90.0), top("soda", 30.0)),
+            "פרוסת לימון וענף נענע", setOf(BUBBLY, REFRESHING, SWEET), style = SIMPLE),
+
         // ================= SIMPLE CLASSICS =================
         c("mimosa", "Mimosa", "מיץ תפוזים ובועות, חצי-חצי. משקה הבראנץ'.",
             SPRITZ, BUILD, FLUTE, NONE,

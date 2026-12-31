@@ -72,6 +72,7 @@ object Ingredients {
         i("irish_cream", "ליקר שמנת (ביילי'ס)", LIQUEUR, 0.17),
         i("jagermeister", "ייגרמייסטר (Jagermeister)", LIQUEUR, 0.35),
         i("coconut_liqueur", "ליקר קוקוס (מליבו)", LIQUEUR, 0.21),
+        i("limoncello", "לימונצ'לו (Limoncello)", LIQUEUR, 0.28),
         Ingredient("amaro", "אמרו", LIQUEUR, abv = 0.30, group = true),
         i("amaro_nonino", "אמרו נונינו", LIQUEUR, 0.35, "amaro"),
         i("averna", "אמרו אוורנה", LIQUEUR, 0.29, "amaro"),
